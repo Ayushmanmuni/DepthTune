@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayushman Muni — Official Music &amp; Soundtracks</title>
-  <meta name="description" content="Official artist website for Ayushman Muni. Stream Depthtune on Spotify and YouTube." />
+  <title>DEPTHTUNE — Electronic &amp; Atmospheric Soundscapes by Ayushman Muni</title>
+  <meta name="description" content="Official sound hub for Depthtune (Ayushman Muni). Atmospheric synthwave, chillwave, and nocturnal electronic instrumentals." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0a0b0e;
-      --surface: #12141b;
-      --border: #1f2330;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #1db954;
-      --accent-hover: #1ed760;
-      --yt: #ff3b3b;
+      --bg: #050507;
+      --panel: #0b0c10;
+      --panel-elevated: #11131a;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-bright: rgba(255, 255, 255, 0.18);
+      --text: #f4f4f6;
+      --muted: #8a8f9e;
+      --dim: #525766;
+      --emerald: #1ed760;
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
     }
 
     * {
@@ -26,85 +29,183 @@
       padding: 0;
     }
 
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 48px 20px 32px;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.55;
     }
 
-    main {
-      width: 100%;
-      max-width: 680px;
+    /* Subtle analog film grain overlay */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient deep glow */
+    .ambient-glow {
+      position: fixed;
+      top: -25vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90vw;
+      height: 60vh;
+      background: radial-gradient(ellipse at center, rgba(30, 215, 96, 0.09) 0%, rgba(56, 189, 248, 0.04) 40%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Telemetry Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 5, 7, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    header {
-      margin-bottom: 36px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      animation: pulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(29, 185, 84, 0.1);
-      border: 1px solid rgba(29, 185, 84, 0.25);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+    }
+
+    .nav-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: end;
+    }
+
+    .kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--emerald);
     }
 
     h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-
-    .card-label {
-      font-size: 12px;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.2rem, 8vw, 6.2rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #9ca3af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
       color: var(--muted);
-      margin-bottom: 6px;
+      max-width: 520px;
+      margin-bottom: 28px;
     }
 
-    h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem;
-      margin-bottom: 8px;
+    .hero-desc strong {
+      color: var(--text);
+      font-weight: 600;
     }
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-    }
-
-    .actions {
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -113,138 +214,465 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 500;
+      gap: 10px;
+      padding: 13px 22px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       text-decoration: none;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      cursor: pointer;
     }
 
-    .btn:hover {
+    .btn-primary {
+      background: var(--emerald);
+      color: #040906;
+      border: 1px solid var(--emerald);
+    }
+
+    .btn-primary:hover {
+      background: #27e86b;
+      box-shadow: 0 0 24px rgba(30, 215, 96, 0.35);
       transform: translateY(-1px);
     }
 
-    .btn-spotify {
-      background: var(--accent);
-      color: #08120b;
-    }
-
-    .btn-spotify:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-youtube {
-      background: #1a1d26;
+    .btn-secondary {
+      background: var(--panel-elevated);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line-bright);
     }
 
-    .btn-youtube:hover {
-      border-color: var(--yt);
+    .btn-secondary:hover {
+      border-color: var(--text);
+      background: #171a24;
+      transform: translateY(-1px);
     }
 
-    .embed-wrap {
-      margin-top: 18px;
-      border-radius: 12px;
+    /* Interactive Spectrum Canvas Panel */
+    .visualizer-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vis-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .vis-tag {
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+    }
+
+    #spectrum {
+      width: 100%;
+      height: 110px;
+      display: block;
+      border-radius: 4px;
+      background: #07080b;
+    }
+
+    .vis-footer {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--dim);
+    }
+
+    /* Releases & Stream Grid */
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .section-code {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .release-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .module {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .module-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .track-id {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+
+    .track-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .track-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--panel-elevated);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    /* Official Identity & Verification Dossier */
+    .dossier {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 6px;
       overflow: hidden;
     }
 
-    .contact-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.95rem;
+    .dossier-cell {
+      background: var(--panel);
+      padding: 22px;
     }
 
-    .contact-row a {
-      color: var(--accent);
+    .dossier-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+
+    .dossier-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .dossier-value a {
+      color: var(--emerald);
       text-decoration: none;
-      word-break: break-all;
     }
 
-    .contact-row a:hover {
+    .dossier-value a:hover {
       text-decoration: underline;
     }
 
-    footer {
-      width: 100%;
-      max-width: 680px;
-      margin: 36px auto 0;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+    .dossier-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
       color: var(--muted);
-      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    footer {
+      padding: 32px 0 48px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 44px 0 36px;
+      }
+      .release-grid {
+        grid-template-columns: 1fr;
+      }
+      .dossier {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <span class="badge">Official Artist Hub</span>
-      <h1>Ayushman Muni</h1>
-      <p class="subtitle">Independent electronic, synthwave, and instrumental music producer.</p>
-    </header>
+  <div class="grain"></div>
+  <div class="ambient-glow"></div>
 
-    <section class="card" aria-labelledby="release-heading">
-      <div class="card-label">Featured Release</div>
-      <h2 id="release-heading">Depthtune</h2>
-      <p>Official instrumental release by Ayushman Muni, distributed worldwide via DistributeMusic.ai.</p>
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Depthtune</span>
+      </a>
+      <div class="nav-meta">
+        <div class="nav-links">
+          <a href="#releases">Releases</a>
+          <a href="#channels">Channels</a>
+          <a href="#verification">Identity</a>
+        </div>
+        <span>PROD. AYUSHMAN MUNI</span>
+      </div>
+    </div>
+  </nav>
 
-      <div class="actions">
-        <a
-          class="btn btn-spotify"
-          href="https://open.spotify.com/artist/1Bnmlb7tUAWjr2Aj9oXKDA?si=HkqDr8B3RpKH0yWj4RzkSQ"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Listen on Spotify
-        </a>
-        <a
-          class="btn btn-youtube"
-          href="https://www.youtube.com/@depth_tune"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          YouTube (@depth_tune)
-        </a>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="kicker">Official Artist &amp; Sound Hub</div>
+        <h1>Depth<br />tune</h1>
+        <p class="hero-desc">
+          Atmospheric synthwave, chillwave, and nocturnal electronic soundscapes produced by <strong>Ayushman Muni</strong>. Built for late-night focus, visual storytelling, and digital worlds.
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://open.spotify.com/artist/1Bnmlb7tUAWjr2Aj9oXKDA?si=HkqDr8B3RpKH0yWj4RzkSQ"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>&#9654;</span> Stream on Spotify
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://www.youtube.com/@depth_tune"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            YouTube // @depth_tune
+          </a>
+        </div>
       </div>
 
-      <div class="embed-wrap">
-        <iframe
-          style="border-radius:12px"
-          src="https://open.spotify.com/embed/artist/1Bnmlb7tUAWjr2Aj9oXKDA?utm_source=generator&theme=0"
-          width="100%"
-          height="152"
-          frameborder="0"
-          allowfullscreen=""
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy"
-          title="Ayushman Muni on Spotify"
-        ></iframe>
+      <div class="visualizer-box">
+        <div class="vis-header">
+          <span>SIGNAL MONITOR</span>
+          <span class="vis-tag">44.1 KHZ // STEREO</span>
+        </div>
+        <canvas id="spectrum"></canvas>
+        <div class="vis-footer">
+          <span>CH: DEPTHTUNE</span>
+          <span>ARTIST: AYUSHMAN MUNI</span>
+        </div>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="contact-heading">
-      <div class="card-label">Management &amp; Verification</div>
-      <h2 id="contact-heading">Official Contact</h2>
-      <p>For licensing, collaborations, and platform verification inquiries:</p>
-      <div class="contact-row">
-        <div><strong>Artist:</strong> Ayushman Muni</div>
-        <div><strong>Email:</strong> <a href="mailto:thedayofgames07@gmail.com">thedayofgames07@gmail.com</a></div>
-        <div><strong>YouTube:</strong> <a href="https://www.youtube.com/@depth_tune" target="_blank" rel="noopener noreferrer">youtube.com/@depth_tune</a></div>
+    <!-- Releases & Player -->
+    <section id="releases" class="section">
+      <div class="section-head">
+        <h2 class="section-title">Discography &amp; Stream</h2>
+        <span class="section-code">CAT // DT-001 — 2026</span>
+      </div>
+
+      <div class="release-grid">
+        <div class="module">
+          <div>
+            <div class="track-id">LATEST RELEASE // SINGLE</div>
+            <div class="track-name">Depthtune</div>
+            <div class="track-meta">Artist: Ayushman Muni &bull; Project: Depthtune</div>
+            <div class="pill-row">
+              <span class="pill">Synthwave</span>
+              <span class="pill">Chillwave</span>
+              <span class="pill">Atmospheric Electronic</span>
+              <span class="pill">Instrumental</span>
+            </div>
+          </div>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://open.spotify.com/artist/1Bnmlb7tUAWjr2Aj9oXKDA?si=HkqDr8B3RpKH0yWj4RzkSQ"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Spotify Profile
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://www.youtube.com/@depth_tune"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch Visuals
+            </a>
+          </div>
+        </div>
+
+        <div class="module" style="padding: 16px;">
+          <iframe
+            style="border-radius:4px"
+            src="https://open.spotify.com/embed/artist/1Bnmlb7tUAWjr2Aj9oXKDA?utm_source=generator&theme=0"
+            width="100%"
+            height="210"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Depthtune — Ayushman Muni on Spotify"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Identity & Verification -->
+    <section id="verification" class="section" style="border-bottom: none;">
+      <div class="section-head">
+        <h2 class="section-title">Official Credits &amp; Verification</h2>
+        <span class="section-code">DIRECT ARTIST CONTACT</span>
+      </div>
+
+      <div class="dossier" id="channels">
+        <div class="dossier-cell">
+          <div class="dossier-label">Artist &amp; Channel Identity</div>
+          <div class="dossier-value">Depthtune / Ayushman Muni</div>
+          <div class="dossier-sub">Spotify URI: 1Bnmlb7tUAWjr2Aj9oXKDA</div>
+        </div>
+
+        <div class="dossier-cell">
+          <div class="dossier-label">Official Verification &amp; Licensing Email</div>
+          <div class="dossier-value">
+            <a href="mailto:thedayofgames07@gmail.com">thedayofgames07@gmail.com</a>
+          </div>
+          <div class="dossier-sub">Direct owner &amp; distributor contact</div>
+        </div>
+
+        <div class="dossier-cell">
+          <div class="dossier-label">Official Video &amp; Audio Channel</div>
+          <div class="dossier-value">
+            <a href="https://www.youtube.com/@depth_tune" target="_blank" rel="noopener noreferrer">youtube.com/@depth_tune</a>
+          </div>
+          <div class="dossier-sub">Distributed via DistributeMusic.ai</div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>&copy; 2026 Ayushman Muni. All rights reserved.</span>
-    <span>thedayofgames07@gmail.com</span>
+  <footer class="container">
+    <span>&copy; 2026 DEPTHTUNE // AYUSHMAN MUNI</span>
+    <span>CONTACT: <a href="mailto:thedayofgames07@gmail.com">thedayofgames07@gmail.com</a></span>
   </footer>
+
+  <script>
+    // Subtle reactive frequency visualizer
+    const canvas = document.getElementById('spectrum');
+    const ctx = canvas.getContext('2d');
+    let t = 0;
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    function draw() {
+      const w = canvas.getBoundingClientRect().width;
+      const h = canvas.getBoundingClientRect().height;
+      ctx.clearRect(0, 0, w, h);
+
+      const bars = 42;
+      const gap = 3;
+      const barWidth = (w - gap * (bars - 1)) / bars;
+
+      for (let i = 0; i < bars; i++) {
+        const wave1 = Math.sin(i * 0.22 + t * 2.1);
+        const wave2 = Math.cos(i * 0.45 - t * 1.4);
+        const envelope = Math.sin((i / bars) * Math.PI);
+        const norm = Math.max(0.08, ((wave1 + wave2 + 2) / 4) * envelope);
+        const barH = norm * (h - 16);
+
+        const x = i * (barWidth + gap);
+        const y = h - barH;
+
+        ctx.fillStyle = i % 7 === 0 ? '#38bdf8' : 'rgba(30, 215, 96, 0.82)';
+        ctx.fillRect(x, y, barWidth, barH);
+      }
+
+      t += 0.025;
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  </script>
 </body>
 </html>
